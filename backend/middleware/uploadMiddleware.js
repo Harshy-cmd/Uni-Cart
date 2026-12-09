@@ -3,8 +3,7 @@ import multer from 'multer';
 const ALLOWED_MIMES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
 
 const storage = multer.memoryStorage();
-
-export const uploadSingleImage = multer({
+const parseSingleImage = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
@@ -17,3 +16,15 @@ export const uploadSingleImage = multer({
     }
   },
 }).single('image');
+
+export function uploadSingleImage(req, res, next) {
+  parseSingleImage(req, res, (error) => {
+    if (error) {
+      if (error instanceof multer.MulterError) {
+        error.statusCode = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+      }
+      return next(error);
+    }
+    next();
+  });
+}

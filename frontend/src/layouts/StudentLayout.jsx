@@ -1,5 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Bell, Grid, Home, LogOut, PackageCheck, ShoppingCart, Store, User } from 'lucide-react';
+import { Grid, Home, LogOut, PackageCheck, ShoppingCart, Store, User } from 'lucide-react';
+import { NotificationBell } from '../components/shared/NotificationBell';
+import { NotificationProvider } from '../context/NotificationContext';
 import { useAuth } from '../hooks/useAuth';
 
 const STUDENT_LINKS = [
@@ -12,6 +14,14 @@ const STUDENT_LINKS = [
 export function StudentLayout() {
   const { user, logout } = useAuth();
 
+  return (
+    <NotificationProvider enabled={user?.role === 'student'}>
+      <StudentLayoutContent user={user} logout={logout} />
+    </NotificationProvider>
+  );
+}
+
+function StudentLayoutContent({ user, logout }) {
   return (
     <div className="min-h-screen flex flex-col bg-surface-canvas pb-16 lg:pb-0">
       <header className="sticky top-0 z-40 border-b border-surface-border bg-white/90 backdrop-blur-md">
@@ -46,13 +56,7 @@ export function StudentLayout() {
                 {user.usn}
               </span>
             )}
-            <Link
-              to="/student/notifications"
-              aria-label="Notifications"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-brand-navy hover:bg-brand-lavender transition-colors"
-            >
-              <Bell className="h-5 w-5" aria-hidden="true" />
-            </Link>
+            {user?.role === 'student' && <NotificationBell />}
             <Link
               to="/student/cart"
               aria-label="Shopping Cart"

@@ -4,6 +4,8 @@ import { ArrowLeft, Info, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { ProductCard } from '../../components/shared/ProductCard';
 import { Badge, Button, Card, EmptyState, Skeleton, Toast } from '../../components/ui';
 import { catalogService } from '../../services/catalogService';
+import { cartService } from '../../services/cartService';
+import { useAuth } from '../../hooks/useAuth';
 
 const STATUS_TONE = {
   'In Stock': 'green',
@@ -13,11 +15,26 @@ const STATUS_TONE = {
 
 export function ProductDetailsPage() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(true);
   const [toastMsg, setToastMsg] = useState('');
+  const [addingToCart, setAddingToCart] = useState(false);
+
+  async function handleAddToCart() {
+    setAddingToCart(true);
+    setToastMsg('');
+    try {
+      await cartService.addItem(product._id, qty);
+      setToastMsg(`Added ${qty} × ${product.name} to your cart.`);
+    } catch (error) {
+      setToastMsg(error.response?.data?.message || 'Unable to add this item to your cart.');
+    } finally {
+      setAddingToCart(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -146,13 +163,16 @@ export function ProductDetailsPage() {
           <Button
             size="lg"
             className="w-full"
-            disabled={available <= 0}
-            onClick={() =>
-              setToastMsg(`Selected ${qty} × ${product.name} (Cart checkout wired in Phase 5)`)
-            }
+            disabled={available <= 0 || user?.role !== 'student'}
+            loading={addingToCart}
+            onClick={handleAddToCart}
           >
             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-            {available > 0 ? 'Add to Cart for Counter Pickup' : 'Out of Stock'}
+            {available <= 0
+              ? 'Out of Stock'
+              : user?.role === 'student'
+                ? 'Add to Cart for Counter Pickup'
+                : 'Student account required'}
           </Button>
 
           <div className="flex items-start gap-2 rounded-xl bg-brand-lavender p-3.5 text-xs text-brand-navy">
@@ -176,7 +196,11 @@ export function ProductDetailsPage() {
         </section>
       )}
 
-      <Toast message={toastMsg} type="info" onClose={() => setToastMsg('')} />
+      <Toast
+        message={toastMsg}
+        type={toastMsg.startsWith('Added ') ? 'success' : 'error'}
+        onClose={() => setToastMsg('')}
+      />
     </div>
   );
 }
