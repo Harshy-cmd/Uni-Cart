@@ -2,13 +2,19 @@ import { Check } from 'lucide-react';
 
 export function Stepper({ steps = [], currentStep = 0 }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+    <div
+      role="list"
+      aria-label="Progress steps"
+      className="grid grid-cols-1 md:grid-cols-5 gap-3"
+    >
       {steps.map((step, idx) => {
         const completed = idx < currentStep;
         const active = idx === currentStep;
         return (
           <div
             key={step.label}
+            role="listitem"
+            aria-current={active ? 'step' : undefined}
             className={`rounded-xl border p-3.5 transition-colors ${
               active
                 ? 'border-brand-accent/50 bg-brand-lavender'

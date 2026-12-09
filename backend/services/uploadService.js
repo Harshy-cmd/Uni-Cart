@@ -7,6 +7,12 @@ import { env } from '../config/env.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const UPLOADS_DIR = path.resolve(__dirname, '../uploads');
+const IMAGE_EXTENSIONS = {
+  'image/jpeg': '.jpg',
+  'image/jpg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp',
+};
 
 const hasCloudinary =
   Boolean(env.cloudinary.cloudName) &&
@@ -38,7 +44,10 @@ export async function saveUploadedImage(file) {
   }
 
   await fs.mkdir(UPLOADS_DIR, { recursive: true });
-  const ext = path.extname(file.originalname || '') || '.jpg';
+  const ext = IMAGE_EXTENSIONS[file.mimetype];
+  if (!ext) {
+    throw new Error('Unsupported image type.');
+  }
   const safeBase = path
     .basename(file.originalname || 'image', ext)
     .replace(/[^a-zA-Z0-9_-]/g, '_')

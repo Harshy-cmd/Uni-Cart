@@ -140,21 +140,13 @@ async function seed() {
     ]);
 
     const admin = await User.create(ADMIN_CREDS);
-    const students = await User.insertMany(
-      await Promise.all(
-        DEMO_STUDENTS.map(async (s) => {
-          const u = new User(s);
-          await u.validate();
-          return u;
-        })
-      )
+    const students = await Promise.all(
+      DEMO_STUDENTS.map(async (studentData) => {
+        const student = new User(studentData);
+        await student.save();
+        return student;
+      })
     );
-    // Ensure student passwords are hashed via save()
-    for (const s of students) {
-      const idx = DEMO_STUDENTS.findIndex((d) => d.usn === s.usn);
-      s.password = DEMO_STUDENTS[idx].password;
-      await s.save();
-    }
 
     const categories = await Category.insertMany(CATEGORIES_DATA);
     const catMap = Object.fromEntries(categories.map((c) => [c.name, c._id]));
