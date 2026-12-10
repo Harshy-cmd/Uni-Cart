@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BadgeCheck, Lock, Mail, Phone, User } from 'lucide-react';
 import { Badge, Button, Card, Input } from '../../components/ui';
 import { useAuth } from '../../hooks/useAuth';
+import { getAuthErrorMessage } from '../../utils/authError';
 
 export function StudentRegisterPage() {
   const { register } = useAuth();
@@ -47,7 +48,7 @@ export function StudentRegisterPage() {
       });
       navigate('/student', { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed. Please check your inputs.');
+      setError(getAuthErrorMessage(err, 'Registration failed. Please check your inputs.'));
     } finally {
       setSubmitting(false);
     }
@@ -120,6 +121,7 @@ export function StudentRegisterPage() {
               value={form.password}
               onChange={handleChange('password')}
               placeholder="Minimum 6 characters"
+              aria-invalid={Boolean(error)}
               required
             />
             {form.password.length > 0 && (
@@ -137,11 +139,12 @@ export function StudentRegisterPage() {
             value={form.confirmPassword}
             onChange={handleChange('confirmPassword')}
             placeholder="Re-enter password"
+            aria-invalid={Boolean(error)}
             required
           />
 
           {error && (
-            <div className="rounded-xl bg-status-red-bg px-3.5 py-2.5 text-xs font-semibold text-status-red">
+            <div role="alert" className="rounded-xl bg-status-red-bg px-3.5 py-2.5 text-xs font-semibold text-status-red">
               {error}
             </div>
           )}

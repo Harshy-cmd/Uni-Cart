@@ -28,7 +28,7 @@ const productSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      default: '/images/prod_notebook.jpg',
+      default: '/images/product-image-placeholder.svg',
     },
     stockQuantity: {
       type: Number,

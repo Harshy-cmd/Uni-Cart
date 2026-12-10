@@ -23,8 +23,9 @@ npm run seed
 npm run dev
 ```
 
-The API listens on `http://localhost:5000` by default. Configure `MONGO_URI` and `JWT_SECRET` in
-`backend/.env` before exposing the service outside a local development environment.
+The API listens on `http://localhost:5001` by default. Set `MONGO_URI` and replace the
+`JWT_SECRET` placeholder in `backend/.env` with a random value of at least 32 characters before
+starting the service.
 
 ### Frontend
 
@@ -38,7 +39,7 @@ npm run dev
 ```
 
 Open `http://localhost:5173`. The default `VITE_API_URL` is
-`http://localhost:5000/api`; change it in `frontend/.env` if the backend uses another address.
+`http://localhost:5001/api`; change it in `frontend/.env` if the backend uses another address.
 
 For production builds, run `npm run build` in `frontend`; run the API with `npm start` in
 `backend`.
@@ -58,7 +59,7 @@ Backend variables:
 | `CLIENT_URL` | Allowed frontend origin for CORS |
 | `LOW_STOCK_THRESHOLD` | Available-stock quantity at or below which an item is low |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Optional image hosting; local `/uploads` is used when these are empty |
-| `ADMIN_NAME`, `ADMIN_USN`, `ADMIN_EMAIL`, `ADMIN_PHONE`, `ADMIN_PASSWORD` | Admin account created by the seed script |
+| `ADMIN_NAME`, `ADMIN_USN`, `ADMIN_EMAIL`, `ADMIN_PHONE`, `ADMIN_PASSWORD` | Admin account created by the seed script; `ADMIN_PASSWORD` must be set explicitly |
 | `NODE_ENV` | Runtime environment |
 
 Frontend variables:
@@ -73,14 +74,14 @@ Never commit `.env` files. The repository ignores them while keeping `.env.examp
 
 `npm run seed` clears and repopulates the database named by `MONGO_URI` with five categories,
 42 products, three students, and sample orders across the Placed, Packing, and Ready states.
-The seed command prints the admin credentials it used.
+The script does not print passwords or login credentials.
 
 Default demo logins:
 
 | Portal | Identifier | Password |
 | --- | --- | --- |
 | Student | `1MS22CS042` or `aarav.mehta@campus.edu` | `Student@2026` |
-| Warehouse admin | `admin@campus-unicart.edu` or `ADMIN001` | `Admin@UniCart2026` |
+| Warehouse admin | `admin@campus-unicart.edu` or `ADMIN001` | Value configured as `ADMIN_PASSWORD` |
 
 These are development-only credentials. Change the admin seed variables and `JWT_SECRET` before
 using a non-disposable database.

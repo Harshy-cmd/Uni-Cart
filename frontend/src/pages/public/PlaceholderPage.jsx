@@ -13,9 +13,7 @@ export function PlaceholderPage({ title, subtitle = 'Coming in next phase', back
           Route skeleton is wired and ready for full implementation in the upcoming phase.
         </p>
         <div className="pt-2">
-          <Link to={backTo}>
-            <Button variant="secondary">Back to Home</Button>
-          </Link>
+          <Button as={Link} to={backTo} variant="secondary">Back to Home</Button>
         </div>
       </Card>
     </div>

@@ -13,7 +13,7 @@ const ADMIN_CREDS = {
   usn: (process.env.ADMIN_USN || 'ADMIN001').toUpperCase(),
   email: (process.env.ADMIN_EMAIL || 'admin@campus-unicart.edu').toLowerCase(),
   phone: process.env.ADMIN_PHONE || '9999999999',
-  password: process.env.ADMIN_PASSWORD || 'Admin@UniCart2026',
+  password: process.env.ADMIN_PASSWORD,
   role: 'admin',
 };
 
@@ -92,9 +92,9 @@ function buildProducts(catMap) {
     { name: 'Antiseptic Cotton Roll (50g)', description: 'Sterile absorbent surgical cotton for minor first aid.', category: catMap['Medical Essentials'], price: 45, stockQuantity: 24, reservedQuantity: 0, image: '/images/prod_sanitizer.jpg' },
     { name: 'Crepe Compression Bandage (6cm)', description: 'Elasticated washable support wrap for sports sprains.', category: catMap['Medical Essentials'], price: 85, stockQuantity: 8, reservedQuantity: 0, image: '/images/prod_sanitizer.jpg' },
     { name: 'Antiseptic Wet Wipes (30 Sheets)', description: 'Skin-safe alcohol-free disinfecting wipes.', category: catMap['Medical Essentials'], price: 65, stockQuantity: 29, reservedQuantity: 0, image: '/images/prod_sanitizer.jpg' },
-    { name: 'Digital Forehead Thermometer', description: 'Contactless 1-second fever screening thermometer.', category: catMap['Medical Essentials'], price: 699, stockQuantity: 5, reservedQuantity: 0, image: '/images/prod_sanitizer.jpg' },
-    { name: 'Lip Balm SPF 15 Unscented', description: 'Hydrating beeswax lip care for dry campus winters.', category: catMap['Medical Essentials'], price: 99, stockQuantity: 21, reservedQuantity: 0, image: '/images/prod_sanitizer.jpg' },
-    { name: 'Instant Cooling Gel Patch (2s)', description: 'Soothing hydrogel patch for long study days.', category: catMap['Medical Essentials'], price: 110, stockQuantity: 0, reservedQuantity: 0, image: '/images/prod_sanitizer.jpg' },
+    { name: 'Digital Forehead Thermometer', description: 'Contactless 1-second fever screening thermometer.', category: catMap['Medical Essentials'], price: 699, stockQuantity: 5, reservedQuantity: 0, image: '/images/prod_thermometer.jpg' },
+    { name: 'Lip Balm SPF 15 Unscented', description: 'Hydrating beeswax lip care for dry campus winters.', category: catMap['Medical Essentials'], price: 99, stockQuantity: 21, reservedQuantity: 0, image: '/images/prod_lipbalm.jpg' },
+    { name: 'Instant Cooling Gel Patch (2s)', description: 'Soothing hydrogel patch for long study days.', category: catMap['Medical Essentials'], price: 110, stockQuantity: 0, reservedQuantity: 0, image: '/images/prod_coolpatch.jpg' },
 
     // Healthy Snacks (9 items)
     { name: 'Roasted Makhana & Granola Pack', description: 'Peri-peri foxnuts + no-added-sugar oat granola bar.', category: catMap['Healthy Snacks'], price: 65, stockQuantity: 56, reservedQuantity: 4, image: '/images/prod_snacks.jpg', isFeatured: true },
@@ -130,6 +130,10 @@ function buildProducts(catMap) {
 
 async function seed() {
   try {
+    if (!ADMIN_CREDS.password?.trim()) {
+      throw new Error('ADMIN_PASSWORD must be set before running the seed script.');
+    }
+
     await connectDB();
     console.log('[Seed] Clearing existing data...');
     await Promise.all([
@@ -212,11 +216,8 @@ async function seed() {
     console.log('\n=== UniCart Seed Complete ===');
     console.log(`Categories: ${categories.length}`);
     console.log(`Products:   ${products.length}`);
-    console.log(`Students:   ${students.length} (Password: Student@2026)`);
-    console.log(`Admin Login:`);
-    console.log(`  Email:    ${ADMIN_CREDS.email}`);
-    console.log(`  USN:      ${ADMIN_CREDS.usn}`);
-    console.log(`  Password: ${ADMIN_CREDS.password}`);
+    console.log(`Students:   ${students.length}`);
+    console.log('Admin account created.');
     console.log('=============================\n');
   } catch (error) {
     console.error('[Seed] Failed:', error);

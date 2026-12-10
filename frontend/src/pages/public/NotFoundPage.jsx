@@ -17,9 +17,7 @@ export function NotFoundPage() {
           The campus store page you requested could not be found or has been moved.
         </p>
         <div className="pt-2">
-          <Link to="/">
-            <Button>Return to UniCart Home</Button>
-          </Link>
+          <Button as={Link} to="/">Return to UniCart Home</Button>
         </div>
       </Card>
     </div>
