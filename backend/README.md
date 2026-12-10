@@ -16,7 +16,8 @@ Express + MongoDB REST API for **UniCart – Smart Campus Store & Warehouse Mana
 
 ## Setup
 
-1. Copy `.env.example` to `.env` and fill in `MONGO_URI` and `JWT_SECRET`.
+1. Copy `.env.example` to `.env`, set `MONGO_URI` and `ADMIN_PASSWORD`, and replace `JWT_SECRET`
+   with a random value of at least 32 characters.
 2. Install dependencies:
    ```bash
    npm install
@@ -25,7 +26,7 @@ Express + MongoDB REST API for **UniCart – Smart Campus Store & Warehouse Mana
    ```bash
    npm run dev
    ```
-4. Health check: `GET http://localhost:5000/api/health`
+4. Health check: `GET http://localhost:5001/api/health`
 
 ## Admin catalog endpoints
 

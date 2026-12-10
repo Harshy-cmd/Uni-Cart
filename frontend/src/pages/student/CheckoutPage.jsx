@@ -80,9 +80,7 @@ export function CheckoutPage() {
               : 'Add available campus-store products to your cart first.'
           }
           action={
-            <Link to="/student/cart">
-              <Button>Back to Cart</Button>
-            </Link>
+            <Button as={Link} to="/student/cart">Back to Cart</Button>
           }
         />
       </div>

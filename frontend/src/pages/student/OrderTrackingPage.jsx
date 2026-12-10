@@ -100,9 +100,7 @@ export function OrderTrackingPage() {
           title="Order not found"
           description="This order may not belong to your account."
           action={
-            <Link to="/student/orders">
-              <Button variant="secondary">Back to My Orders</Button>
-            </Link>
+            <Button as={Link} to="/student/orders" variant="secondary">Back to My Orders</Button>
           }
         />
       </div>

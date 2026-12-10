@@ -9,6 +9,7 @@
     "start": "node server.js",
     "seed": "node seed/seedData.js",
     "test": "node tests/run-integration.js",
+    "test:api-auth": "node tests/api-auth.integration.test.js",
     "test:phase5": "node tests/phase5.integration.test.js",
     "test:phase6": "node tests/phase6.integration.test.js",
     "test:phase7": "node tests/phase7.integration.test.js",

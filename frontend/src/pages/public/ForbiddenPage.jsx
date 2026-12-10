@@ -18,12 +18,8 @@ export function ForbiddenPage() {
           access Warehouse Admin routes.
         </p>
         <div className="flex items-center justify-center gap-3 pt-2">
-          <Link to="/">
-            <Button variant="secondary">Public Home</Button>
-          </Link>
-          <Link to="/student">
-            <Button>Student Portal</Button>
-          </Link>
+          <Button as={Link} to="/" variant="secondary">Public Home</Button>
+          <Button as={Link} to="/student">Student Portal</Button>
         </div>
       </Card>
     </div>

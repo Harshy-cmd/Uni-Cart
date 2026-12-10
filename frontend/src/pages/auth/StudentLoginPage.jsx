@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Lock, Mail, Store } from 'lucide-react';
 import { Badge, Button, Card, Input } from '../../components/ui';
 import { useAuth } from '../../hooks/useAuth';
+import { getAuthErrorMessage } from '../../utils/authError';
 
 export function StudentLoginPage() {
   const { login } = useAuth();
@@ -27,7 +28,7 @@ export function StudentLoginPage() {
         navigate(from, { replace: true });
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Unable to sign in. Check your credentials.');
+      setError(getAuthErrorMessage(err, 'Unable to sign in. Please try again.'));
     } finally {
       setSubmitting(false);
     }
@@ -57,6 +58,7 @@ export function StudentLoginPage() {
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
             placeholder="1MS22CS042 or student@campus.edu"
+            aria-invalid={Boolean(error)}
             required
           />
           <Input
@@ -67,11 +69,12 @@ export function StudentLoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
+            aria-invalid={Boolean(error)}
             required
           />
 
           {error && (
-            <div className="rounded-xl bg-status-red-bg px-3.5 py-2.5 text-xs font-semibold text-status-red">
+            <div role="alert" className="rounded-xl bg-status-red-bg px-3.5 py-2.5 text-xs font-semibold text-status-red">
               {error}
             </div>
           )}

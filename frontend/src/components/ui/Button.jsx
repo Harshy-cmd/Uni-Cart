@@ -25,6 +25,7 @@ export const Button = forwardRef(function Button(
     size = 'md',
     loading = false,
     disabled = false,
+    as: Component = 'button',
     className = '',
     type = 'button',
     children,
@@ -32,11 +33,12 @@ export const Button = forwardRef(function Button(
   },
   ref
 ) {
+  const isButton = Component === 'button';
+
   return (
-    <button
+    <Component
       ref={ref}
-      type={type}
-      disabled={disabled || loading}
+      {...(isButton ? { type, disabled: disabled || loading } : {})}
       className={`inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`}
       {...props}
     >
@@ -47,6 +49,6 @@ export const Button = forwardRef(function Button(
         />
       )}
       {children}
-    </button>
+    </Component>
   );
 });

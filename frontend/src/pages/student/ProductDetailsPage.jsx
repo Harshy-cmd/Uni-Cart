@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Info, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { ProductCard } from '../../components/shared/ProductCard';
+import { SafeImage } from '../../components/shared/SafeImage';
 import { Badge, Button, Card, EmptyState, Skeleton, Toast } from '../../components/ui';
 import { catalogService } from '../../services/catalogService';
 import { cartService } from '../../services/cartService';
@@ -103,9 +104,11 @@ export function ProductDetailsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <Card padding="sm" className="overflow-hidden">
-          <img
-            src={product.image || '/images/prod_notebook.jpg'}
-            alt={product.name}
+          <SafeImage
+            src={product.image}
+            alt={`${product.name} product image`}
+            width={800}
+            height={600}
             className="w-full aspect-[4/3] rounded-xl object-cover bg-surface-muted"
           />
         </Card>

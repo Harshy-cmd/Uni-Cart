@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Eye, Search, UserRound } from 'lucide-react';
+import { SafeImage } from '../../components/shared/SafeImage';
 import {
   Badge,
   Button,
@@ -115,9 +116,12 @@ export function AdminUsersPage() {
       render: (user) => (
         <div className="flex items-center gap-3">
           {user.profileImage ? (
-            <img
+            <SafeImage
               src={user.profileImage}
-              alt=""
+              alt={`${user.name} profile`}
+              width={40}
+              height={40}
+              purpose="profile"
               className="h-10 w-10 rounded-full object-cover"
             />
           ) : (

@@ -17,7 +17,8 @@ React + Vite + Tailwind CSS client for **UniCart – Smart Campus Store & Wareho
 
 ## Setup
 
-1. Copy `.env.example` to `.env` and configure `VITE_API_URL`.
+1. Copy `.env.example` to `.env` and configure `VITE_API_URL` if the API is not at
+   `http://localhost:5001/api`.
 2. Install dependencies:
    ```bash
    npm install
@@ -29,4 +30,8 @@ React + Vite + Tailwind CSS client for **UniCart – Smart Campus Store & Wareho
 4. Build production bundle:
    ```bash
    npm run build
+   ```
+5. Run the focused auth error-message tests:
+   ```bash
+   npm test
    ```

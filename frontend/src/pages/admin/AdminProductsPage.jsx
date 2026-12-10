@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pencil, Plus, Search } from 'lucide-react';
+import { SafeImage } from '../../components/shared/SafeImage';
 import { Badge, Button, Card, ConfirmDialog, Input, Modal, Select, Table } from '../../components/ui';
 import { adminService } from '../../services/adminService';
 
@@ -136,9 +137,11 @@ export function AdminProductsPage() {
       header: 'Product',
       render: (product) => (
         <div className="flex items-center gap-3 min-w-48">
-          <img
-            src={product.image || '/images/prod_notebook.jpg'}
-            alt=""
+          <SafeImage
+            src={product.image}
+            alt={`${product.name} product image`}
+            width={44}
+            height={44}
             className="h-11 w-11 rounded-lg object-cover bg-surface-muted"
           />
           <div>

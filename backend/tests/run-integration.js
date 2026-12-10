@@ -1,9 +1,14 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const testFiles = ['phase5', 'phase6', 'phase7', 'phase8'].map((phase) =>
-  fileURLToPath(new URL(`${phase}.integration.test.js`, import.meta.url))
-);
+const testFiles = [
+  'api-auth',
+  'server-port',
+  'phase5',
+  'phase6',
+  'phase7',
+  'phase8',
+].map((test) => fileURLToPath(new URL(`${test}.integration.test.js`, import.meta.url)));
 
 for (const testFile of testFiles) {
   const result = spawnSync(process.execPath, [testFile], { stdio: 'inherit' });

@@ -11,6 +11,7 @@ import {
 } from '../../components/ui';
 import { authService } from '../../services/authService';
 import { userService } from '../../services/userService';
+import { SafeImage } from '../../components/shared/SafeImage';
 
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
@@ -209,9 +210,12 @@ export function StudentProfilePage() {
       <Card className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="relative h-20 w-20 shrink-0">
           {profile.profileImage ? (
-            <img
+            <SafeImage
               src={profile.profileImage}
               alt={`${profile.name}'s profile`}
+              width={80}
+              height={80}
+              purpose="profile"
               className="h-20 w-20 rounded-full border border-surface-border object-cover"
             />
           ) : (

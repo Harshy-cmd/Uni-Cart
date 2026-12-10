@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { SafeImage } from '../../components/shared/SafeImage';
 import { Badge, Button, ConfirmDialog, Input, Modal, Table } from '../../components/ui';
 import { adminService } from '../../services/adminService';
 
@@ -86,11 +87,13 @@ export function AdminCategoriesPage() {
       header: 'Category',
       render: (category) => (
         <div className="flex items-center gap-3">
-          {category.image ? (
-            <img src={category.image} alt="" className="h-10 w-10 rounded-lg object-cover" />
-          ) : (
-            <div className="h-10 w-10 rounded-lg bg-brand-lavender" aria-hidden="true" />
-          )}
+          <SafeImage
+            src={category.image}
+            alt={`${category.name} category image`}
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-lg object-cover"
+          />
           <div>
             <p className="font-semibold text-brand-navy">{category.name}</p>
             <p className="max-w-md truncate text-xs text-ink-muted">{category.description || 'No description'}</p>

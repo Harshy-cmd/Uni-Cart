@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Badge, Card } from '../ui';
+import { SafeImage } from './SafeImage';
 
 const STATUS_TONE = {
   'In Stock': 'green',
@@ -20,9 +21,11 @@ export function ProductCard({ product }) {
     <Card hover padding="sm" className="flex flex-col justify-between gap-3 h-full">
       <Link to={`/student/products/${product._id}`} className="group flex flex-col gap-2.5">
         <div className="overflow-hidden rounded-xl bg-surface-muted aspect-[4/3]">
-          <img
-            src={product.image || '/images/prod_notebook.jpg'}
+          <SafeImage
+            src={product.image}
             alt={product.name}
+            width={400}
+            height={300}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>

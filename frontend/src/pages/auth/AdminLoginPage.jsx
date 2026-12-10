@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Lock, ShieldAlert, UserCheck } from 'lucide-react';
 import { Button, Input } from '../../components/ui';
 import { useAuth } from '../../hooks/useAuth';
+import { getAuthErrorMessage } from '../../utils/authError';
 
 export function AdminLoginPage() {
   const { login, logout } = useAuth();
@@ -26,7 +27,7 @@ export function AdminLoginPage() {
       }
       navigate('/admin', { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || 'Invalid staff credentials.');
+      setError(getAuthErrorMessage(err, 'Unable to sign in. Please try again.'));
     } finally {
       setSubmitting(false);
     }
@@ -59,6 +60,7 @@ export function AdminLoginPage() {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="admin@campus-unicart.edu"
+              aria-invalid={Boolean(error)}
               required
             />
           </div>
@@ -71,12 +73,13 @@ export function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
+              aria-invalid={Boolean(error)}
               required
             />
           </div>
 
           {error && (
-            <div className="rounded-xl bg-status-red-bg px-3.5 py-2.5 text-xs font-semibold text-status-red">
+            <div role="alert" className="rounded-xl bg-status-red-bg px-3.5 py-2.5 text-xs font-semibold text-status-red">
               {error}
             </div>
           )}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { SafeImage } from '../../components/shared/SafeImage';
 import { Badge, Button, Card, EmptyState, Skeleton } from '../../components/ui';
 import { cartService } from '../../services/cartService';
 
@@ -109,9 +110,7 @@ export function CartPage() {
               : 'Browse the campus store and add items for counter pickup.'
           }
           action={
-            <Link to="/student/products">
-              <Button>Browse Products</Button>
-            </Link>
+            <Button as={Link} to="/student/products">Browse Products</Button>
           }
         />
       </div>
@@ -139,9 +138,11 @@ export function CartPage() {
             return (
               <Card key={key} padding="sm" className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 {product ? (
-                  <img
-                    src={product.image || '/images/prod_notebook.jpg'}
-                    alt=""
+                  <SafeImage
+                    src={product.image}
+                    alt={`${product.name} product image`}
+                    width={80}
+                    height={80}
                     className="h-20 w-20 shrink-0 rounded-xl bg-surface-muted object-cover"
                   />
                 ) : (

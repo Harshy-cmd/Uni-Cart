@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { SafeImage } from '../../components/shared/SafeImage';
 import {
   Activity,
   ArrowRight,
@@ -206,21 +207,13 @@ function LandingProductCard({ product }) {
     <article className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-surface-border bg-white p-4 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-lift">
       <Link to={`/student/products/${product._id}`} className="group flex min-w-0 flex-col gap-3">
         <div className="aspect-[4/3] overflow-hidden rounded-xl bg-surface-muted">
-          {product.image ? (
-            <img
-              src={product.image}
-              alt={product.name}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-              onError={(event) => {
-                event.currentTarget.src = '/images/prod_notebook.jpg';
-              }}
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-brand-accent" aria-hidden="true">
-              <Package className="h-10 w-10" />
-            </div>
-          )}
+          <SafeImage
+            src={product.image}
+            alt={`${product.name} product image`}
+            width={400}
+            height={300}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="truncate text-xs font-semibold text-brand-accent">{categoryName}</span>
@@ -313,21 +306,13 @@ function LandingProductRow({ product }) {
       className="flex min-w-0 items-center gap-3 rounded-xl border border-surface-border bg-white p-3 transition duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
     >
       <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
-        {product.image ? (
-          <img
-            src={product.image}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover"
-            onError={(event) => {
-              event.currentTarget.src = '/images/prod_notebook.jpg';
-            }}
-          />
-        ) : (
-          <span className="flex h-full items-center justify-center text-brand-accent" aria-hidden="true">
-            <Package className="h-7 w-7" />
-          </span>
-        )}
+        <SafeImage
+          src={product.image}
+          alt={`${product.name} product image`}
+          width={64}
+          height={64}
+          className="h-full w-full object-cover"
+        />
       </div>
       <div className="min-w-0 flex-1">
         <span className={`mb-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${TONE_CLASSES[getStockTone(status)]}`}>
@@ -785,21 +770,13 @@ export function LandingPage() {
                       className={`landing-float-card flex min-w-0 items-center gap-3 rounded-2xl border border-surface-border bg-white p-3 shadow-soft ${index === 1 ? 'landing-float-card-delayed' : ''}`}
                     >
                       <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-surface-muted sm:h-14 sm:w-14">
-                        {product.image ? (
-                          <img
-                            src={product.image}
-                            alt=""
-                            loading="lazy"
-                            className="h-full w-full object-cover"
-                            onError={(event) => {
-                              event.currentTarget.src = '/images/prod_notebook.jpg';
-                            }}
-                          />
-                        ) : (
-                          <span className="flex h-full items-center justify-center text-brand-accent" aria-hidden="true">
-                            <Package className="h-6 w-6" />
-                          </span>
-                        )}
+                        <SafeImage
+                          src={product.image}
+                          alt={`${product.name} product image`}
+                          width={56}
+                          height={56}
+                          className="h-full w-full object-cover"
+                        />
                       </div>
                       <div className="min-w-0">
                         <span className="block truncate text-[11px] font-semibold text-brand-accent">
